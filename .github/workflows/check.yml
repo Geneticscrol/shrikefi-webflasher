@@ -21,6 +21,8 @@ jobs:
         run: |
           node --check app.js
           node --check lib/firmware.js
+          node --check lib/watch.js
+          node --check dashboard.js
           node --test
 
       - name: Python tests

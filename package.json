@@ -4,6 +4,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check app.js && node --check lib/firmware.js && node --test"
+    "check": "node --check app.js && node --check lib/firmware.js && node --check lib/watch.js && node --check dashboard.js && node --test"
   }
 }

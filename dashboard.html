@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShrikeFi Watch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>ShrikeFi Watch</h1>
+    <p>Live view of the deauth watch over Web Bluetooth. The board only receives Wi-Fi frames. This page reads the BLE service.</p>
+    <p><a href="index.html">Back to the flasher</a></p>
+  </header>
+
+  <p id="bt-warning" class="warning" hidden>
+    Web Bluetooth is not available in this browser. Use Chrome or Edge.
+  </p>
+
+  <main>
+    <section aria-labelledby="link-heading">
+      <h2 id="link-heading">Connection</h2>
+      <p id="link-state">Not connected</p>
+      <div class="row">
+        <button id="connect" type="button">Connect</button>
+        <button id="disconnect" class="secondary" type="button" disabled>Disconnect</button>
+        <button id="refresh" class="secondary" type="button" disabled>Read status</button>
+        <button id="history" class="secondary" type="button" disabled>Read history</button>
+      </div>
+      <p class="note">The picker looks for a name that starts with ShrikeFi. The firmware default is ShrikeFi-Watch. Status and alerts do not need pairing. History does. Chrome asks for the passkey when you read history. The six digits are on the serial log. This page was not tried against a board.</p>
+      <p id="history-note" class="note"></p>
+    </section>
+
+    <div class="columns">
+      <section aria-labelledby="status-heading">
+        <h2 id="status-heading">Status</h2>
+        <pre id="status-body">Not connected</pre>
+        <h2>Channels</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th>Deauth</th>
+              <th>Disassoc</th>
+              <th>Beacons</th>
+              <th>Probes</th>
+              <th>RSSI</th>
+            </tr>
+          </thead>
+          <tbody id="channel-body">
+            <tr><td colspan="6">No channel traffic yet</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="feed-heading">
+        <h2 id="feed-heading">Alerts</h2>
+        <p class="note">New notifies are added at the top. Read history replaces this list with the last alerts stored on the board, newest first.</p>
+        <ul id="alert-feed"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

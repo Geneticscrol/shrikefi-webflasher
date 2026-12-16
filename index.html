@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShrikeFi Web Flasher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>ShrikeFi Web Flasher</h1>
+    <p>Flash firmware and open a serial console for the Vicharak ShrikeFi board.</p>
+  </header>
+
+  <p id="serial-warning" class="warning" hidden>
+    Web Serial is not available in this browser. Use Chrome or Edge on desktop or Android.
+  </p>
+
+  <main>
+    <div class="columns">
+      <section aria-labelledby="flasher-heading">
+        <h2 id="flasher-heading">Flasher</h2>
+        <label class="field" for="preset-select">Firmware</label>
+        <select id="preset-select"></select>
+
+        <p class="meta">
+          <span id="preset-badge" class="badge"></span>
+          <span id="preset-settings"></span>
+        </p>
+        <p id="preset-description"></p>
+        <p id="preset-note" class="note"></p>
+        <p><a id="repo-link" href="" hidden>GitHub</a></p>
+        <ul id="file-list"></ul>
+
+        <div id="local-fields" hidden>
+          <label class="field" for="bin-file">.bin file</label>
+          <input id="bin-file" type="file" accept=".bin,application/octet-stream">
+          <label class="field" for="offset">Offset</label>
+          <input id="offset" type="text" value="0x0" spellcheck="false" autocomplete="off">
+          <p class="note">A local file keeps the flash mode and frequency stored in its header. The size written into the header is 4 MB.</p>
+        </div>
+
+        <label class="check" for="erase-before">
+          <input id="erase-before" type="checkbox">
+          Erase entire flash before writing
+        </label>
+
+        <div class="row">
+          <button id="flash-button" type="button">Flash</button>
+          <button id="erase-flash" class="danger" type="button">Erase flash</button>
+        </div>
+
+        <div id="confirm-panel" class="confirm" hidden>
+          <p id="confirm-text"></p>
+          <div class="row">
+            <button id="confirm-yes" class="danger" type="button">Continue</button>
+            <button id="confirm-no" class="secondary" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <label class="field" for="flash-progress">Progress</label>
+        <progress id="flash-progress" max="100" value="0"></progress>
+        <p id="progress-label">Waiting</p>
+
+        <label class="field" for="flash-log">Log</label>
+        <pre id="flash-log"></pre>
+        <p class="note">Flashing uses 115200 baud. Release files are copied onto this site because the browser cannot download GitHub release assets directly.</p>
+      </section>
+
+      <section aria-labelledby="console-heading">
+        <h2 id="console-heading">Serial console</h2>
+        <div class="row">
+          <label class="field" for="baud">Baud
+            <select id="baud">
+              <option value="9600">9600</option>
+              <option value="19200">19200</option>
+              <option value="38400">38400</option>
+              <option value="57600">57600</option>
+              <option value="115200" selected>115200</option>
+              <option value="230400">230400</option>
+              <option value="460800">460800</option>
+              <option value="921600">921600</option>
+            </select>
+          </label>
+          <button id="console-connect" type="button">Connect</button>
+          <button id="console-disconnect" class="secondary" type="button" disabled>Disconnect</button>
+        </div>
+
+        <label class="field" for="console-log">Output</label>
+        <pre id="console-log"></pre>
+
+        <div class="row send-row">
+          <label class="field grow" for="console-input">Send
+            <input id="console-input" type="text" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field" for="line-ending">Line ending
+            <select id="line-ending">
+              <option value="lf" selected>LF</option>
+              <option value="cr">CR</option>
+              <option value="crlf">CRLF</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <button id="console-send" type="button">Send</button>
+        </div>
+        <div class="row">
+          <button id="console-clear" class="secondary" type="button">Clear</button>
+          <button id="console-download" class="secondary" type="button">Download log</button>
+        </div>
+        <p class="note">Lines you send are saved in the log with a &gt; prefix. Disconnect the console before flashing. The board and the console cannot share the port.</p>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

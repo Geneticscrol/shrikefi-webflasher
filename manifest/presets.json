@@ -1,0 +1,79 @@
+{
+  "board": {
+    "name": "Vicharak ShrikeFi",
+    "chip": "esp32s3",
+    "flashMode": "dio",
+    "flashFreq": "80m",
+    "flashSize": "4MB"
+  },
+  "presets": [
+    {
+      "id": "shrikefi-ble-tag",
+      "name": "ShrikeFi BLE Tag",
+      "description": "BLE tag firmware for the ShrikeFi board. The file is the merged 4 MB image from GitHub release v0.1.0, built with the default config.h (Arduino-ESP32, flash 4 MB, DIO, 80 MHz). That release is a pre-release, and its notes say the build has not been tested on hardware yet. The serial log is 115200 baud on the CH9102 USB-UART port.",
+      "repo": "Geneticscrol/shrikefi-ble-tag",
+      "releasePage": "https://github.com/Geneticscrol/shrikefi-ble-tag/releases/tag/v0.1.0",
+      "chip": "esp32s3",
+      "flashMode": "dio",
+      "flashFreq": "80m",
+      "flashSize": "4MB",
+      "source": {
+        "type": "github-release",
+        "tag": "v0.1.0",
+        "prerelease": true,
+        "required": true
+      },
+      "files": [
+        {
+          "offset": "0x0",
+          "asset": "shrikefi-ble-tag-v0.1.0-merged.bin",
+          "sha256": "44a32592226e9b1df8be7fd63e3560aec37a98d171bdd9e124b5b7c15022d439"
+        }
+      ]
+    },
+    {
+      "id": "cloakshrike",
+      "name": "Cloakshrike",
+      "description": "Wi-Fi router firmware for the ShrikeFi board, built with ESP-IDF v5.5.1 for ESP32-S3. The release is one merged image, cloakshrike.bin, flashed at 0x0 with 4 MB flash, DIO, 80 MHz. That image contains the bootloader at 0x0, the partition table at 0x8000, and the app at 0x10000. The first planned tag is v1.2.0. Until a tag that starts with v and a digit publishes cloakshrike.bin, there is no file to download.",
+      "repo": "Geneticscrol/cloakshrike",
+      "releasePage": "https://github.com/Geneticscrol/cloakshrike/releases",
+      "chip": "esp32s3",
+      "flashMode": "dio",
+      "flashFreq": "80m",
+      "flashSize": "4MB",
+      "source": {
+        "type": "github-release-tag",
+        "tagPattern": "^v\\d",
+        "asset": "cloakshrike.bin"
+      },
+      "files": [
+        {
+          "offset": "0x0",
+          "asset": "cloakshrike.bin"
+        }
+      ]
+    },
+    {
+      "id": "shrikefi-deauth-watch",
+      "name": "ShrikeFi Deauth Watch",
+      "description": "Rogue Wi-Fi and deauth flood detector with BLE phone alerts, for the same ShrikeFi ESP32-S3 board. A merged image named shrikefi-deauth-watch.bin is expected at offset 0x0 on tags that start with v followed by a digit. No release has been published yet. Flash settings match the other ShrikeFi images: 4 MB, DIO, 80 MHz.",
+      "repo": "Geneticscrol/shrikefi-deauth-watch",
+      "releasePage": "https://github.com/Geneticscrol/shrikefi-deauth-watch/releases",
+      "chip": "esp32s3",
+      "flashMode": "dio",
+      "flashFreq": "80m",
+      "flashSize": "4MB",
+      "source": {
+        "type": "github-release-tag",
+        "tagPattern": "^v\\d",
+        "asset": "shrikefi-deauth-watch.bin"
+      },
+      "files": [
+        {
+          "offset": "0x0",
+          "asset": "shrikefi-deauth-watch.bin"
+        }
+      ]
+    }
+  ]
+}

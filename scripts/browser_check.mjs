@@ -39,9 +39,9 @@ async function featurePass(page, label) {
   await page.screenshot({ path: `${shotDir}/${label}-ble-tag-ready.png`, fullPage: true });
 
   await page.selectOption("#preset-select", "cloakshrike");
-  await assertText(page.locator("#preset-badge"), "No release yet");
-  if (!(await page.locator("#flash-button").isDisabled())) {
-    fail("Cloakshrike flash button should be disabled");
+  await assertText(page.locator("#preset-badge"), "Ready to flash");
+  if (await page.locator("#flash-button").isDisabled()) {
+    fail("Cloakshrike flash button should be enabled");
   }
   const cloak = await page.locator("#file-list").innerText();
   if (!cloak.includes("cloakshrike.bin") || !cloak.includes("0x0")) {
@@ -50,12 +50,12 @@ async function featurePass(page, label) {
   if (cloak.includes("0x8000") || cloak.includes("bootloader.bin")) {
     fail(`Cloakshrike list still shows the old split files: ${cloak}`);
   }
-  await page.screenshot({ path: `${shotDir}/${label}-cloakshrike-no-release.png`, fullPage: true });
+  await page.screenshot({ path: `${shotDir}/${label}-cloakshrike-ready.png`, fullPage: true });
 
   await page.selectOption("#preset-select", "shrikefi-deauth-watch");
-  await assertText(page.locator("#preset-badge"), "No release yet");
-  if (!(await page.locator("#flash-button").isDisabled())) {
-    fail("Deauth watch flash button should be disabled");
+  await assertText(page.locator("#preset-badge"), "Ready to flash");
+  if (await page.locator("#flash-button").isDisabled()) {
+    fail("Deauth watch flash button should be enabled");
   }
   const deauth = await page.locator("#file-list").innerText();
   if (!deauth.includes("shrikefi-deauth-watch.bin") || !deauth.includes("0x0")) {

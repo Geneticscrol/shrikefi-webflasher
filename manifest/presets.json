@@ -34,9 +34,9 @@
     {
       "id": "cloakshrike",
       "name": "Cloakshrike",
-      "description": "Wi-Fi router firmware for the ShrikeFi board, built with ESP-IDF v5.5.1 for ESP32-S3. The release is one merged image, cloakshrike.bin, flashed at 0x0 with 4 MB flash, DIO, 80 MHz. That image contains the bootloader at 0x0, the partition table at 0x8000, and the app at 0x10000. The first planned tag is v1.2.0. Until a tag that starts with v and a digit publishes cloakshrike.bin, there is no file to download.",
+      "description": "Wi-Fi router firmware for the ShrikeFi board, built with ESP-IDF v5.5.1 for ESP32-S3. Release v1.2.0 is one merged image, cloakshrike.bin, flashed at 0x0 with 4 MB flash, DIO, 80 MHz. That image contains the bootloader at 0x0, the partition table at 0x8000, and the app at 0x10000.",
       "repo": "Geneticscrol/cloakshrike",
-      "releasePage": "https://github.com/Geneticscrol/cloakshrike/releases",
+      "releasePage": "https://github.com/Geneticscrol/cloakshrike/releases/tag/v1.2.0",
       "chip": "esp32s3",
       "flashMode": "dio",
       "flashFreq": "80m",
@@ -56,9 +56,9 @@
     {
       "id": "shrikefi-deauth-watch",
       "name": "ShrikeFi Deauth Watch",
-      "description": "Rogue Wi-Fi and deauth flood detector with BLE phone alerts, for the same ShrikeFi ESP32-S3 board. A merged image named shrikefi-deauth-watch.bin is expected at offset 0x0 on tags that start with v followed by a digit. No release has been published yet. Flash settings match the other ShrikeFi images: 4 MB, DIO, 80 MHz.",
+      "description": "Rogue Wi-Fi and deauth flood detector with BLE phone alerts, for the same ShrikeFi ESP32-S3 board. Release v0.2.0 publishes one merged image, shrikefi-deauth-watch.bin, written at 0x0. The image contains the bootloader, the partition table, and the app. Flash settings match the other ShrikeFi images: 4 MB, DIO, 80 MHz.",
       "repo": "Geneticscrol/shrikefi-deauth-watch",
-      "releasePage": "https://github.com/Geneticscrol/shrikefi-deauth-watch/releases",
+      "releasePage": "https://github.com/Geneticscrol/shrikefi-deauth-watch/releases/tag/v0.2.0",
       "chip": "esp32s3",
       "flashMode": "dio",
       "flashFreq": "80m",

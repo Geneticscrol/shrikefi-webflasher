@@ -40,15 +40,15 @@ The Pages build downloads that exact asset and checks its SHA256 (`44a32592226e9
 
 ### Cloakshrike
 
-[cloakshrike](https://github.com/Geneticscrol/cloakshrike) publishes one merged image, `cloakshrike.bin`, on a tag that starts with `v` and a digit. It is written at `0x0` for the ESP32-S3, 4 MB flash, DIO, 80 MHz. The image contains the bootloader at `0x0`, the partition table at `0x8000`, and the app at `0x10000`. The first planned tag is `v1.2.0`.
+Release `v1.2.0` of [cloakshrike](https://github.com/Geneticscrol/cloakshrike) is one merged image, `cloakshrike.bin`, written at `0x0` for the ESP32-S3, 4 MB flash, DIO, 80 MHz. The image contains the bootloader at `0x0`, the partition table at `0x8000`, and the app at `0x10000`.
 
-Until that release exists, the badge says No release yet and Flash stays off. The Pages build does not fail, and it does not invent a download link. The next Pages run, or `python3 scripts/fetch_firmware.py`, downloads `cloakshrike.bin` once the tag is published.
+The Pages build downloads that file. When it is in the site, the badge says Ready to flash. A newer tag that starts with `v` and a digit, and still attaches `cloakshrike.bin`, replaces it the next time `python3 scripts/fetch_firmware.py` runs.
 
 ### ShrikeFi Deauth Watch
 
-[shrikefi-deauth-watch](https://github.com/Geneticscrol/shrikefi-deauth-watch) has not published a release. The badge says No release yet.
+Release `v0.2.0` of [shrikefi-deauth-watch](https://github.com/Geneticscrol/shrikefi-deauth-watch) publishes one merged image, `shrikefi-deauth-watch.bin`, written at `0x0`. The image contains the bootloader, the partition table, and the app.
 
-The preset looks for a merged image named `shrikefi-deauth-watch.bin` at offset `0x0` on a tag that starts with `v` and a digit. The next Pages run (or a local `python3 scripts/fetch_firmware.py`) picks that file up if the release is there. A release that does not include that filename leaves the badge on No release yet, and nothing is downloaded.
+The Pages build downloads that file. When it is in the site, the badge says Ready to flash. The live alerts page is `dashboard.html`, and the Pages build copies that file and `dashboard.js` with the rest of the site. A newer tag that starts with `v` and a digit, and still attaches `shrikefi-deauth-watch.bin`, replaces it on the next fetch. A release that does not include that filename leaves the badge on No release yet, and nothing is downloaded for this preset.
 
 ## Local .bin file
 
@@ -75,7 +75,7 @@ python3 -m http.server 8080
 
 Open http://localhost:8080 . Do not open `index.html` as a `file://` URL. The manifest is loaded with `fetch`, which browsers block from a file URL.
 
-`firmware/` and `manifest/resolved.json` are generated. They are gitignored. Without the fetch script, the BLE tag preset says the firmware is not in this copy, and the other two say no release yet.
+`firmware/` and `manifest/resolved.json` are generated. They are gitignored. Without the fetch script, the BLE tag preset says the firmware is not in this copy. Cloakshrike and the deauth watch say no release yet until this copy has their `.bin` files.
 
 If you have the GitHub CLI logged in, the script uses that token for the API. Otherwise it uses `GITHUB_TOKEN` or `GH_TOKEN` when those are set.
 

@@ -160,6 +160,17 @@ class ResolvePresetTest(unittest.TestCase):
         self.assertNotIn("releases/download", text)
         self.assertNotIn("browser_download_url", text)
 
+    def test_preset_descriptions_name_the_published_releases(self):
+        cloak = self.presets["cloakshrike"]["description"]
+        deauth = self.presets["shrikefi-deauth-watch"]["description"]
+        self.assertIn("v1.2.0", cloak)
+        self.assertIn("cloakshrike.bin", cloak)
+        self.assertNotIn("planned", cloak)
+        self.assertNotIn("no file to download", cloak)
+        self.assertIn("v0.2.0", deauth)
+        self.assertIn("shrikefi-deauth-watch.bin", deauth)
+        self.assertNotIn("No release has been published", deauth)
+
 
 if __name__ == "__main__":
     unittest.main()

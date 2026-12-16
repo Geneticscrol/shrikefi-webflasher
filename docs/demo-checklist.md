@@ -5,8 +5,8 @@ Shots for the Vicharak fellowship submission. Tick a box only after you have the
 ## Photos
 
 - [ ] Laptop browser, full page, ShrikeFi BLE Tag selected. The badge says Ready to flash, and the file list shows `shrikefi-ble-tag-v0.1.0-merged.bin` at `0x0`.
-- [ ] Same page with Cloakshrike selected. Before a `v*` release, the badge says No release yet, Flash is disabled, and the only file named is `cloakshrike.bin` at `0x0`. After `v1.2.0` (or a later `v*` tag) publishes that file, the badge says Ready to flash.
-- [ ] Same page with ShrikeFi Deauth Watch selected. The badge says No release yet, and the only file named is `shrikefi-deauth-watch.bin` at `0x0`.
+- [ ] Same page with Cloakshrike selected. Release `v1.2.0` is `cloakshrike.bin` at `0x0`, and the badge says Ready to flash when that file is in the site.
+- [ ] Same page with ShrikeFi Deauth Watch selected. Release `v0.2.0` is `shrikefi-deauth-watch.bin` at `0x0`, and the badge says Ready to flash when that file is in the site.
 - [ ] Local .bin file selected, a file chosen, offset set (use `0x0` if the file is a merged image).
 - [ ] Erase confirmation open, with the Cancel button visible. Do not confirm unless you mean to wipe the chip.
 - [ ] Chrome serial port picker, with the board plugged in. The port is either the CH9102 USB-UART (`USB Single Serial`) or the native USB port (`USB JTAG/serial debug unit`).
@@ -29,11 +29,11 @@ Keep it one clip if you can, a few minutes, screen and a bit of the board in fra
 - [ ] Connect the serial console at 115200 and show boot text arriving.
 - [ ] Type a line, send it with LF, and show it in the output with the `>` prefix.
 - [ ] Clear the console, then download the log and show the `.txt` file.
-- [ ] Switch to Cloakshrike and Deauth Watch so the No release yet badges are on camera. Say that those repos have not published binaries, so the buttons stay off on purpose.
+- [ ] Switch to Cloakshrike and Deauth Watch so both Ready to flash badges are on camera, with `cloakshrike.bin` and `shrikefi-deauth-watch.bin` at `0x0`.
 - [ ] If connect fails, show the hold-BOOT, tap-reset, release-BOOT retry once. Skip this shot when the first connect works.
 
 ## What not to fake
 
 - Do not screenshot a preset as Ready to flash unless that copy of the site really has the `.bin`.
 - Do not point the flasher at a GitHub release URL in the address bar. The file has to come from this site.
-- Cloakshrike and the deauth watch stay on No release yet until those repos actually publish the assets named in `manifest/presets.json`.
+- Cloakshrike `v1.2.0` and the deauth watch `v0.2.0` are Ready to flash only when this copy of the site actually has those `.bin` files.

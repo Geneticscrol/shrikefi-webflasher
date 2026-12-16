@@ -44,10 +44,11 @@ async function featurePass(page, label) {
     fail("Cloakshrike flash button should be disabled");
   }
   const cloak = await page.locator("#file-list").innerText();
-  for (const offset of ["0x0", "0x8000", "0x10000"]) {
-    if (!cloak.includes(offset)) {
-      fail(`Cloakshrike list missing ${offset}: ${cloak}`);
-    }
+  if (!cloak.includes("cloakshrike.bin") || !cloak.includes("0x0")) {
+    fail(`Cloakshrike list was: ${cloak}`);
+  }
+  if (cloak.includes("0x8000") || cloak.includes("bootloader.bin")) {
+    fail(`Cloakshrike list still shows the old split files: ${cloak}`);
   }
   await page.screenshot({ path: `${shotDir}/${label}-cloakshrike-no-release.png`, fullPage: true });
 

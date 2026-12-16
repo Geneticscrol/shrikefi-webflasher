@@ -34,7 +34,7 @@
     {
       "id": "cloakshrike",
       "name": "Cloakshrike",
-      "description": "Wi-Fi router firmware for the ShrikeFi board, built with ESP-IDF v5.5.1. Flash is 4 MB, DIO, 80 MHz. idf.py flash writes three files: the ESP32-S3 bootloader at 0x0, the partition table at 0x8000, and the factory app at 0x10000. sdkconfig.defaults does not move those offsets. The repo has no firmware workflow and no GitHub release, so there is no file to download.",
+      "description": "Wi-Fi router firmware for the ShrikeFi board, built with ESP-IDF v5.5.1 for ESP32-S3. The release is one merged image, cloakshrike.bin, flashed at 0x0 with 4 MB flash, DIO, 80 MHz. That image contains the bootloader at 0x0, the partition table at 0x8000, and the app at 0x10000. The first planned tag is v1.2.0. Until a tag that starts with v and a digit publishes cloakshrike.bin, there is no file to download.",
       "repo": "Geneticscrol/cloakshrike",
       "releasePage": "https://github.com/Geneticscrol/cloakshrike/releases",
       "chip": "esp32s3",
@@ -42,23 +42,14 @@
       "flashFreq": "80m",
       "flashSize": "4MB",
       "source": {
-        "type": "no-release"
+        "type": "github-release-tag",
+        "tagPattern": "^v\\d",
+        "asset": "cloakshrike.bin"
       },
       "files": [
         {
           "offset": "0x0",
-          "name": "bootloader.bin",
-          "detail": "ESP-IDF bootloader. ESP32-S3 default offset is 0x0."
-        },
-        {
-          "offset": "0x8000",
-          "name": "partition-table.bin",
-          "detail": "Partition table. In partitions.csv, NVS starts at 0x9000."
-        },
-        {
-          "offset": "0x10000",
-          "name": "shrike_vpn_router.bin",
-          "detail": "Factory app. The CMake project name is shrike_vpn_router, size 0x300000."
+          "asset": "cloakshrike.bin"
         }
       ]
     },

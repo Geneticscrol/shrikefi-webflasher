@@ -67,24 +67,62 @@ class ResolvePresetTest(unittest.TestCase):
         with self.assertRaises(PresetError):
             resolve_preset(self.presets["shrikefi-ble-tag"], [])
 
-    def test_cloakshrike_has_no_release_and_keeps_offsets(self):
-        fields, downloads = resolve_preset(self.presets["cloakshrike"], [])
+    def test_cloakshrike_without_a_matching_release_stays_no_release(self):
+        preset = self.presets["cloakshrike"]
+        self.assertEqual(preset["source"]["type"], "github-release-tag")
+        self.assertEqual(preset["source"]["tagPattern"], r"^v\d")
+        self.assertEqual(preset["source"]["asset"], "cloakshrike.bin")
+        self.assertEqual(preset["files"], [{"offset": "0x0", "asset": "cloakshrike.bin"}])
+        fields, downloads = resolve_preset(preset, [])
         self.assertEqual(fields["availability"], "no-release")
+        self.assertEqual(fields["note"], "No release has been published yet.")
         self.assertEqual(downloads, [])
-        offsets = [item["offset"] for item in fields["files"]]
-        self.assertEqual(offsets, ["0x0", "0x8000", "0x10000"])
-        public = public_preset(self.presets["cloakshrike"], fields, {})
-        self.assertTrue(all("path" not in item for item in public["files"]))
+        self.assertEqual(fields["files"], [{"offset": "0x0", "name": "cloakshrike.bin"}])
+        public = public_preset(preset, fields, {})
+        self.assertNotIn("path", public["files"][0])
         self.assertNotIn("releases/download", json.dumps(public))
 
-    def test_cloakshrike_release_without_known_assets_is_unmapped(self):
+    def test_cloakshrike_ignores_releases_that_do_not_match(self):
         fields, downloads = resolve_preset(
             self.presets["cloakshrike"],
-            [release("v1.0.0", ["something-else.bin"])],
+            [
+                release("nightly", ["cloakshrike.bin"]),
+                release("v1.0.0", ["something-else.bin"]),
+                release("v1.2.0", ["cloakshrike.bin"], draft=True),
+            ],
         )
-        self.assertEqual(fields["availability"], "unmapped")
+        self.assertEqual(fields["availability"], "no-release")
+        self.assertEqual(fields["note"], "No release has been published yet.")
         self.assertEqual(downloads, [])
-        self.assertIn("v1.0.0", fields["note"])
+
+    def test_cloakshrike_fetches_v120_merged_image_at_zero(self):
+        preset = self.presets["cloakshrike"]
+        fields, downloads = resolve_preset(
+            preset,
+            [
+                release("v1.1.0", ["cloakshrike.bin"]),
+                release("v1.2.0", ["cloakshrike.bin"]),
+                release("v9", ["notes.txt"]),
+            ],
+        )
+        self.assertEqual(fields["availability"], "ready")
+        self.assertEqual(fields["resolvedTag"], "v1.2.0")
+        self.assertEqual(fields["note"], "Bundled from release v1.2.0.")
+        self.assertEqual(fields["files"][0]["offset"], "0x0")
+        self.assertEqual(fields["files"][0]["name"], "cloakshrike.bin")
+        self.assertEqual(downloads[0]["name"], "cloakshrike.bin")
+        self.assertIn("/v1.2.0/cloakshrike.bin", downloads[0]["url"])
+        public = public_preset(
+            preset,
+            fields,
+            {("cloakshrike", "cloakshrike.bin"): "firmware/cloakshrike/cloakshrike.bin"},
+        )
+        self.assertEqual(public["chip"], "esp32s3")
+        self.assertEqual(public["flashMode"], "dio")
+        self.assertEqual(public["flashFreq"], "80m")
+        self.assertEqual(public["flashSize"], "4MB")
+        self.assertEqual(public["files"][0]["path"], "firmware/cloakshrike/cloakshrike.bin")
+        self.assertNotIn("releases/download", json.dumps(public))
 
     def test_deauth_watch_without_a_release(self):
         fields, downloads = resolve_preset(self.presets["shrikefi-deauth-watch"], [])

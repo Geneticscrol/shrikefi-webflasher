@@ -179,10 +179,9 @@ def resolve_preset(preset, releases):
             if asset_name in assets:
                 candidates.append((release, assets[asset_name]))
         if not candidates:
-            if published:
-                tags = [release.get("tag_name") or "?" for release in published]
-                note = "Releases exist (" + ", ".join(tags) + ") but none include " + asset_name + "."
-                return _fields("unmapped", note, base_files), []
+            # A tag that does not match, or a release without this asset, is
+            # not a download. Stay on the plain no-release state so the Pages
+            # build has nothing to fetch and does not fail.
             return _fields("no-release", "No release has been published yet.", base_files), []
         release, url = _pick_newest(candidates)
         tag = release["tag_name"]

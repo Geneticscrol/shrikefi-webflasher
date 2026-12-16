@@ -5,7 +5,7 @@ Shots for the Vicharak fellowship submission. Tick a box only after you have the
 ## Photos
 
 - [ ] Laptop browser, full page, ShrikeFi BLE Tag selected. The badge says Ready to flash, and the file list shows `shrikefi-ble-tag-v0.1.0-merged.bin` at `0x0`.
-- [ ] Same page with Cloakshrike selected. The badge says No release yet, Flash is disabled, and the list shows `0x0`, `0x8000`, and `0x10000`.
+- [ ] Same page with Cloakshrike selected. Before a `v*` release, the badge says No release yet, Flash is disabled, and the only file named is `cloakshrike.bin` at `0x0`. After `v1.2.0` (or a later `v*` tag) publishes that file, the badge says Ready to flash.
 - [ ] Same page with ShrikeFi Deauth Watch selected. The badge says No release yet, and the only file named is `shrikefi-deauth-watch.bin` at `0x0`.
 - [ ] Local .bin file selected, a file chosen, offset set (use `0x0` if the file is a merged image).
 - [ ] Erase confirmation open, with the Cancel button visible. Do not confirm unless you mean to wipe the chip.

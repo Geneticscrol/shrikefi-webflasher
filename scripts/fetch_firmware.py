@@ -150,6 +150,11 @@ def build(root, token):
     for preset in presets:
         releases = releases_for(preset, token)
         fields, downloads = resolve_preset(preset, releases)
+        # github-release-tag stays no-release until a matching asset exists.
+        # Do not download in that case, or a missing Cloakshrike tag would
+        # fail the Pages build.
+        if fields.get("availability") != "ready":
+            downloads = []
         paths = {}
         for item in downloads:
             relative = f"firmware/{item['preset_id']}/{item['name']}"

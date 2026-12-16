@@ -40,27 +40,19 @@ The Pages build downloads that exact asset and checks its SHA256 (`44a32592226e9
 
 ### Cloakshrike
 
-[cloakshrike](https://github.com/Geneticscrol/cloakshrike) has no GitHub release and no firmware workflow. The badge says No release yet, and Flash stays disabled. There is no download link to click.
+[cloakshrike](https://github.com/Geneticscrol/cloakshrike) publishes one merged image, `cloakshrike.bin`, on a tag that starts with `v` and a digit. It is written at `0x0` for the ESP32-S3, 4 MB flash, DIO, 80 MHz. The image contains the bootloader at `0x0`, the partition table at `0x8000`, and the app at `0x10000`. The first planned tag is `v1.2.0`.
 
-The file list is the layout `idf.py flash` uses, from `partitions.csv` and the ESP32-S3 defaults (nothing in `sdkconfig.defaults` moves them):
-
-| File | Offset |
-| --- | --- |
-| `bootloader.bin` | `0x0` |
-| `partition-table.bin` | `0x8000` |
-| `shrike_vpn_router.bin` | `0x10000` |
-
-NVS in `partitions.csv` starts at `0x9000`. The app partition is `0x300000` bytes. When a release exists, add the real asset names to the preset. Until then the page will not invent a URL.
+Until that release exists, the badge says No release yet and Flash stays off. The Pages build does not fail, and it does not invent a download link. The next Pages run, or `python3 scripts/fetch_firmware.py`, downloads `cloakshrike.bin` once the tag is published.
 
 ### ShrikeFi Deauth Watch
 
 [shrikefi-deauth-watch](https://github.com/Geneticscrol/shrikefi-deauth-watch) has not published a release. The badge says No release yet.
 
-The preset looks for a merged image named `shrikefi-deauth-watch.bin` at offset `0x0` on a tag that starts with `v` and a digit. The next Pages run (or a local `python3 scripts/fetch_firmware.py`) picks that file up if the release is there. A release that uses a different filename is shown as "Release found, no file list" and still has no download link.
+The preset looks for a merged image named `shrikefi-deauth-watch.bin` at offset `0x0` on a tag that starts with `v` and a digit. The next Pages run (or a local `python3 scripts/fetch_firmware.py`) picks that file up if the release is there. A release that does not include that filename leaves the badge on No release yet, and nothing is downloaded.
 
 ## Local .bin file
 
-Choose Local .bin file, pick a file, and set the offset. Use `0x0` for a merged image. An ESP-IDF app by itself usually goes at `0x10000`, with the bootloader and partition table at the offsets in the table above.
+Choose Local .bin file, pick a file, and set the offset. Use `0x0` for a merged image such as Cloakshrike. An ESP-IDF app by itself usually goes at `0x10000`. On this ESP32-S3 the bootloader is at `0x0` and the partition table is at `0x8000`.
 
 The page keeps the flash mode and frequency already stored in the file header, and it sets the flash size to 4 MB. Offsets can be hex (`0x10000`) or decimal. The file has to fit in 4 MB from that offset.
 

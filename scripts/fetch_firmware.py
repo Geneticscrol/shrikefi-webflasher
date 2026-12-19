@@ -15,6 +15,7 @@ Usage:
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -32,8 +33,13 @@ from resolve_presets import (  # noqa: E402
     sha256_bytes,
 )
 
-ROOT_FILES = ("index.html", "styles.css", "app.js")
+ROOT_FILES = ("index.html", "styles.css", "app.js", "dashboard.html", "dashboard.js")
 COPY_DIRS = ("lib", "vendor")
+
+_HTML_REF = re.compile(r"""(?:src|href)\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+_JS_IMPORT = re.compile(
+    r"""(?:import|export)\s+(?:[^'"]*?\s+from\s+)?["']([^"']+)["']|import\s*\(\s*["']([^"']+)["']\s*\)"""
+)
 
 
 def github_token():
@@ -121,6 +127,55 @@ def download_file(url, dest, expected_sha, label):
     return digest, len(data)
 
 
+def _local_ref(ref):
+    text = ref.strip()
+    if not text or text.startswith(("#", "mailto:", "data:", "javascript:", "http://", "https://", "//")):
+        return None
+    text = text.split("#", 1)[0].split("?", 1)[0]
+    if text.startswith("/"):
+        text = text[1:]
+    if text.startswith("./"):
+        text = text[2:]
+    if not text or ".." in Path(text).parts:
+        return None
+    return text
+
+
+def page_dependencies(root):
+    """Files a root HTML page loads, including scripts those pages import."""
+    pending = [path.name for path in sorted(root.glob("*.html"))]
+    seen = set()
+    while pending:
+        relative = pending.pop()
+        if relative in seen:
+            continue
+        seen.add(relative)
+        path = root / relative
+        if not path.is_file() or relative.startswith("vendor/"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        refs = []
+        if path.suffix == ".html":
+            refs.extend(_HTML_REF.findall(text))
+        for match in _JS_IMPORT.finditer(text):
+            refs.append(next(group for group in match.groups() if group))
+        parent = Path(relative).parent
+        for ref in refs:
+            local = _local_ref(ref)
+            if local is None:
+                continue
+            resolved = (parent / local).as_posix()
+            if resolved not in seen:
+                pending.append(resolved)
+    return seen
+
+
+def require_staged(root, site):
+    missing = [relative for relative in sorted(page_dependencies(root)) if not (site / relative).is_file()]
+    if missing:
+        raise PresetError("Staged site is missing " + ", ".join(missing))
+
+
 def stage_site(root, site_dir):
     site = Path(site_dir)
     if site.exists():
@@ -137,6 +192,7 @@ def stage_site(root, site_dir):
     firmware = root / "firmware"
     if firmware.exists():
         shutil.copytree(firmware, site / "firmware")
+    require_staged(root, site)
 
 
 def build(root, token):
